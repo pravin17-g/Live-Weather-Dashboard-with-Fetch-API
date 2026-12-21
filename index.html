@@ -1,11 +1,145 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Search any supported city to view real-time weather conditions and a five-day forecast powered by Open-Meteo.">
+  <meta name="theme-color" content="#0b1d3a">
+  <title>Live Weather Dashboard</title>
+
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/responsive.css">
 </head>
 <body>
-    
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="site-header" role="banner">
+      <div class="container header-inner">
+        <a href="./" class="brand" aria-label="Live Weather Dashboard home">
+          <img src="./assets/icons/favicon.svg" alt="" width="42" height="42" class="brand-mark">
+          <span class="brand-text">
+            <span class="brand-title">ClearSky Weather</span>
+            <span class="brand-subtitle">Live Weather Dashboard</span>
+          </span>
+        </a>
+
+        <div class="location-indicator" id="header-location" aria-live="polite">
+          <svg class="location-indicator-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+          <span class="location-indicator-text" id="header-location-text">No city selected</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Dashboard -->
+    <main id="main-content" class="dashboard-main">
+      <div class="container dashboard-stack">
+
+        <!-- Search Section -->
+        <section class="search-section" aria-labelledby="search-heading">
+          <div class="search-intro">
+            <h1 id="search-heading" class="search-heading">Search Global Weather</h1>
+            <p class="search-description">Enter a city name to fetch current conditions and a five-day forecast.</p>
+          </div>
+
+          <form id="search-form" class="search-form" novalidate role="search" aria-label="City weather search">
+            <label for="city-input" class="sr-only">City name</label>
+            <div class="search-controls">
+              <div class="search-input-wrapper">
+                <svg class="search-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"/>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <input
+                  type="search"
+                  id="city-input"
+                  name="city"
+                  class="search-input"
+                  placeholder="Enter a city name (e.g., London, Tokyo, Mumbai)"
+                  autocomplete="address-level2"
+                  spellcheck="false"
+                  aria-describedby="validation-message"
+                  required
+                >
+              </div>
+
+              <button type="submit" id="search-button" class="search-button">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"/>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <span id="search-button-label">Search Weather</span>
+              </button>
+            </div>
+
+            <p id="validation-message" class="validation-message" role="alert" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <!-- Status Region (Initial / Loading / Error / Empty / Notice) -->
+        <section id="status-region" class="status-region" aria-live="polite" aria-atomic="true">
+          <div id="status-card" class="status-card status-card--initial">
+            <div class="status-icon-wrap" aria-hidden="true">
+              <img src="./assets/icons/partly-cloudy.svg" alt="" width="60" height="60">
+            </div>
+            <h2 id="status-title" class="status-title">Ready to check the forecast</h2>
+            <p id="status-message" class="status-message">
+              Search for any city above to view live temperature, weather conditions, wind speed, humidity, and a five-day outlook.
+            </p>
+            <div id="initial-highlights" class="feature-highlights" aria-label="Dashboard capabilities">
+              <div class="feature-chip">
+                <p class="feature-chip-label">Current Weather</p>
+                <p class="feature-chip-text">Temperature, feels-like, humidity, wind, and precipitation.</p>
+              </div>
+              <div class="feature-chip">
+                <p class="feature-chip-label">5-Day Outlook</p>
+                <p class="feature-chip-text">Daily high and low temperatures with rain probability.</p>
+              </div>
+              <div class="feature-chip">
+                <p class="feature-chip-label">City Memory</p>
+                <p class="feature-chip-text">Automatically remembers your last successfully searched city.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Current Weather Card (Populated dynamically in Phase 03) -->
+        <section id="current-weather-section" class="current-weather-section" aria-labelledby="current-city" hidden></section>
+
+        <!-- Five-Day Forecast Section (Populated dynamically in Phase 03) -->
+        <section id="forecast-section" class="forecast-section" aria-labelledby="forecast-heading" hidden>
+          <div class="forecast-header">
+            <h2 id="forecast-heading" class="section-title">5-Day Forecast</h2>
+            <p id="forecast-subtitle" class="section-subtitle">Daily high and low temperatures in °C</p>
+          </div>
+          <div id="forecast-grid" class="forecast-grid"></div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer" role="contentinfo">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <p class="footer-title">ClearSky Weather — Live Weather Dashboard</p>
+          <p class="footer-copy">&copy; <span id="current-year">2026</span> Live Weather Dashboard. Built with HTML5, CSS3, and Vanilla JavaScript.</p>
+        </div>
+        <div class="footer-attribution">
+          <p>Weather &amp; geocoding data provided by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>.</p>
+          <p>No API key required. Forecasts update on search.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
 </body>
 </html>

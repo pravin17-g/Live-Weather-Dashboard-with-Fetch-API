@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="Cloudy">
+  <defs>
+    <linearGradient id="cl-back" x1="24" y1="12" x2="54" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+    <linearGradient id="cl-front" x1="10" y1="24" x2="48" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="60%" stop-color="#e2e8f0"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+  </defs>
+  <path d="M29 36h20a8 8 0 0 0 1.2-15.9A11 11 0 0 0 29.8 18a9 9 0 0 0-.8 18Z" fill="url(#cl-back)"/>
+  <path d="M16 50h28a10 10 0 0 0 1.5-19.88A13.8 13.8 0 0 0 19.2 27.8 11.2 11.2 0 0 0 16 50Z" fill="url(#cl-front)" stroke="#cbd5e1" stroke-width="1" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="Partly cloudy">
+  <defs>
+    <linearGradient id="pc-sun" x1="16" y1="10" x2="36" y2="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="pc-cloud" x1="16" y1="26" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="65%" stop-color="#e2e8f0"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#fbbf24" stroke-width="2.6" stroke-linecap="round">
+    <line x1="25" y1="8" x2="25" y2="12"/>
+    <line x1="9" y1="24" x2="13" y2="24"/>
+    <line x1="13.7" y1="12.7" x2="16.5" y2="15.5"/>
+    <line x1="36.3" y1="12.7" x2="33.5" y2="15.5"/>
+  </g>
+  <circle cx="25" cy="24" r="9.5" fill="url(#pc-sun)"/>
+  <path d="M18.5 50h27a10 10 0 0 0 1.6-19.87A14 14 0 0 0 20.5 27.6a11.2 11.2 0 0 0-2 22.4Z" fill="url(#pc-cloud)" stroke="#cbd5e1" stroke-width="1" stroke-linejoin="round"/>
+</svg>

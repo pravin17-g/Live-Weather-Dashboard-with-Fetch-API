@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="Fog">
+  <defs>
+    <linearGradient id="fog-cloud" x1="12" y1="14" x2="50" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f1f5f9"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+  </defs>
+  <path d="M17.5 36h29a8.5 8.5 0 0 0 1.4-16.88A12.2 12.2 0 0 0 24.4 17a9.6 9.6 0 0 0-6.9 19Z" fill="url(#fog-cloud)" stroke="#cbd5e1" stroke-width="1"/>
+  <g stroke="#94a3b8" stroke-width="3.2" stroke-linecap="round">
+    <line x1="14" y1="43" x2="50" y2="43"/>
+    <line x1="18" y1="49.5" x2="46" y2="49.5" opacity="0.82"/>
+    <line x1="23" y1="56" x2="41" y2="56" opacity="0.62"/>
+  </g>
+</svg>
