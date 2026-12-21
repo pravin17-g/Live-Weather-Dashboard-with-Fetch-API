@@ -12,7 +12,7 @@ import { validateCityInput } from "../modules/validation.js";
 export class WeatherApiError extends Error {
   /**
    * @param {string} message - User-friendly error message.
-   * @param {"NOT_FOUND"|"NETWORK"|"HTTP"|"INVALID_DATA"|"VALIDATION"} code
+   * @param {"NOT_FOUND"|"NETWORK"|"TIMEOUT"|"HTTP"|"INVALID_DATA"|"VALIDATION"} code
    * @param {number} [status] - Optional HTTP status code.
    */
   constructor(message, code = "HTTP", status) {
